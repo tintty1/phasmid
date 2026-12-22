@@ -39,7 +39,7 @@ Guard:    tests/guards/fonts/availability.py
          "//chrome/common/profiler",
 --- a/chrome/app/BUILD.gn
 +++ b/chrome/app/BUILD.gn
-@@ -244,6 +244,10 @@ static_library("test_support") {
+@@ -263,6 +263,10 @@ static_library("test_support") {
      deps += [ ":chrome_crash_reporter_client" ]
    }
  
@@ -60,7 +60,7 @@ Guard:    tests/guards/fonts/availability.py
  #endif
  
  #if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_ANDROID) || \
-@@ -1264,6 +1265,19 @@ std::optional<int> ChromeMainDelegate::B
+@@ -1273,6 +1274,19 @@ std::optional<int> ChromeMainDelegate::B
        LOG(ERROR) << "Phasmid: " << phasmid_error;
        return CHROME_RESULT_CODE_UNSUPPORTED_PARAM;
      }
@@ -82,17 +82,17 @@ Guard:    tests/guards/fonts/availability.py
      // scale and ScreenInfo carries it to the renderers. Set before the
 --- a/chrome/browser/ui/prefs/BUILD.gn
 +++ b/chrome/browser/ui/prefs/BUILD.gn
-@@ -46,6 +46,7 @@ source_set("impl") {
-     "//chrome/browser/ui/zoom",
+@@ -49,6 +49,7 @@ source_set("impl") {
+     "//components/autofill/core/common",
      "//components/language/core/browser",
      "//components/live_caption:constants",
 +    "//components/phasmid",
      "//components/pref_registry",
      "//components/proxy_config",
-     "//components/universal_optout",
+     "//components/strings:components_locale_settings",
 --- a/chrome/browser/ui/prefs/prefs_tab_helper.cc
 +++ b/chrome/browser/ui/prefs/prefs_tab_helper.cc
-@@ -32,6 +32,7 @@
+@@ -33,6 +33,7 @@
  #include "chrome/common/pref_names_util.h"
  #include "chrome/grit/platform_locale_settings.h"
  #include "components/language/core/browser/pref_names.h"
@@ -100,7 +100,7 @@ Guard:    tests/guards/fonts/availability.py
  #include "components/pref_registry/pref_registry_syncable.h"
  #include "components/prefs/overlay_user_pref_store.h"
  #include "components/prefs/pref_service.h"
-@@ -135,6 +136,26 @@ bool ShouldUseAlternateDefaultFixedFont(
+@@ -137,6 +138,26 @@ bool ShouldUseAlternateDefaultFixedFont(
  }
  #endif
  
@@ -127,7 +127,7 @@ Guard:    tests/guards/fonts/availability.py
  struct FontDefault {
    const char* pref_name;
    int resource_id;
-@@ -453,6 +474,9 @@ void PrefsTabHelper::RegisterProfilePref
+@@ -473,6 +494,9 @@ void PrefsTabHelper::RegisterProfilePref
            << "This platform doesn't support default font lists. "
            << pref.pref_name << "=" << value;
  #endif  // PREFS_FONT_LIST

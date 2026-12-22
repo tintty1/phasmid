@@ -46,7 +46,7 @@ Guard:    tests/guards/core/profile-loading.py
    // Nota bene: Anything here is expected to be short-lived, unless deemed too
 --- a/chrome/browser/webauthn/BUILD.gn
 +++ b/chrome/browser/webauthn/BUILD.gn
-@@ -265,6 +265,7 @@ source_set("chrome_web_authentication_de
+@@ -267,6 +267,7 @@ source_set("chrome_web_authentication_de
      ":webauthn",
      "//chrome/browser/profiles:profile",
      "//chrome/common:constants",

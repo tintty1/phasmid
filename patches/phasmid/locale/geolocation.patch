@@ -30,7 +30,7 @@ Guard:    tests/guards/locale/geolocation.py
      "public_ip_address_geolocation_provider.cc",
      "public_ip_address_geolocation_provider.h",
      "public_ip_address_geolocator.cc",
-@@ -54,6 +56,7 @@ source_set("geolocation") {
+@@ -52,6 +54,7 @@ source_set("geolocation") {
      "//build/config/linux/dbus:buildflags",
      "//components/content_settings/core/common:features",
      "//components/device_event_log",

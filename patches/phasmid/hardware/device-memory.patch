@@ -20,7 +20,7 @@ Guard:    tests/guards/hardware/device-memory.py
 +    "//components/phasmid",
      "//build:android_buildflags",
      "//build:chromecast_buildflags",
-     "//media/capture:capture_base",
+     "//media",
 --- a/third_party/blink/common/device_memory/approximated_device_memory.cc
 +++ b/third_party/blink/common/device_memory/approximated_device_memory.cc
 @@ -8,6 +8,7 @@

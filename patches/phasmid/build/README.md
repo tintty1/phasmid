@@ -7,14 +7,17 @@ that need internal tooling, arm64 compile fixes.
 Vendored from
 [ungoogled-chromium-portablelinux](https://github.com/ungoogled-software/ungoogled-chromium-portablelinux)
 (`patches/ungoogled-chromium/portablelinux/`, BSD-3-Clause), commit
-`6f0aa178c2394fc0a177edc0fd64e41f402a0418`, which pins ungoogled-chromium
-`28a211a` (156.0.8078.79-1). They change nothing a page can observe and are
+`9f85463bc82abc0b3565214e30af0e8483317e22`, which pins ungoogled-chromium
+`643d2e4` (158.0.8127.107-1). They change nothing a page can observe and are
 refreshed from that repository on every Chromium update.
 
-At 157.0.8103.78 that repository has no release yet, so the 156 patches are
-refreshed here: `fix-compiling-on-arm64.patch` without its `build_bindgen.py`
-import, which 157 no longer needs, and `chromium-154-use-system-tsc.patch`
-against the new `webui_features.gni`. The 156 patches removing Private
-Verification Tokens and reverting the Crubit changes are dropped: Chromium's
-Rust toolchain package ships `cc_bindings_from_rs` and `rs_bindings_from_cc`,
-so this build compiles both as stock Chrome does.
+Differences from that set at 158.0.8127.107:
+
+- `chromium-158-isolated-declarations.patch` is new and takes over the
+  `DispatchHttpRequestClient.ts` hunk of `chromium-155-use-system-esbuild.patch`.
+- Not taken, because this build uses Chromium's own Rust toolchain and the GN
+  bootstrapped from the source tree: `chromium-147-rust-1.95-bytemuck.patch`
+  and `chromium-158-revert-gn-check-includes.patch`. The patches removing
+  Private Verification Tokens and reverting the Crubit changes are left out
+  for the same reason since 157: Chromium's Rust toolchain package ships
+  `cc_bindings_from_rs` and `rs_bindings_from_cc`.

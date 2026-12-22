@@ -41,7 +41,7 @@ Guard:    tests/guards/network/connection.py
        0.9 + static_cast<double>((hash % kMaxRandomNumbers)) * 0.01;
 --- a/services/network/public/cpp/BUILD.gn
 +++ b/services/network/public/cpp/BUILD.gn
-@@ -217,6 +217,7 @@ component("cpp") {
+@@ -214,6 +214,7 @@ component("cpp") {
      "//components/link_header_util",
      "//components/os_crypt/browser",
      "//components/os_crypt/common",
@@ -134,7 +134,7 @@ Guard:    tests/guards/network/connection.py
  #include "net/nqe/effective_connection_type.h"
  #include "net/nqe/network_quality_estimator_params.h"
  #include "services/network/public/cpp/client_hints.h"
-@@ -386,6 +387,11 @@ double NetworkStateNotifier::GetRandomMu
+@@ -385,6 +386,11 @@ double NetworkStateNotifier::GetRandomMu
    if (!host)
      return 1.0;
  

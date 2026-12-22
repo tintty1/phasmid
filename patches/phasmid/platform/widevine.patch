@@ -19,7 +19,7 @@ Guard:    tests/guards/platform/widevine.py
 
 --- a/chrome/common/BUILD.gn
 +++ b/chrome/common/BUILD.gn
-@@ -410,6 +410,7 @@ static_library("common_lib") {
+@@ -411,6 +411,7 @@ static_library("common_lib") {
            "media/component_widevine_cdm_hint_file_linux.cc",
            "media/component_widevine_cdm_hint_file_linux.h",
          ]

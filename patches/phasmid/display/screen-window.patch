@@ -29,7 +29,7 @@ Guard:    tests/guards/display/screen-window.py
 
 --- a/chrome/app/BUILD.gn
 +++ b/chrome/app/BUILD.gn
-@@ -186,6 +186,8 @@ static_library("test_support") {
+@@ -188,6 +188,8 @@ static_library("test_support") {
      "//printing/buildflags",
      "//services/tracing/public/cpp",
      "//ui/base",
@@ -64,10 +64,10 @@ Guard:    tests/guards/display/screen-window.py
  #include "ui/base/ui_base_switches.h"
 +#include "ui/display/display_switches.h"
 +#include "ui/gfx/switches.h"
- 
+ #include "ui/webui/buildflags.h"
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || \
-@@ -1259,6 +1264,34 @@ std::optional<int> ChromeMainDelegate::B
+@@ -1268,6 +1273,34 @@ std::optional<int> ChromeMainDelegate::B
        LOG(ERROR) << "Phasmid: " << phasmid_error;
        return CHROME_RESULT_CODE_UNSUPPORTED_PARAM;
      }
@@ -175,7 +175,7 @@ Guard:    tests/guards/display/screen-window.py
  #include "content/browser/renderer_host/render_process_host_impl.h"
  #include "content/browser/renderer_host/render_view_host_delegate.h"
  #include "content/browser/renderer_host/render_view_host_delegate_view.h"
-@@ -700,8 +702,25 @@ void RenderWidgetHostImpl::SendScreenRec
+@@ -710,8 +712,25 @@ void RenderWidgetHostImpl::SendScreenRec
  
    last_view_screen_rect_ = view_->GetViewBoundsWithoutTransform();
    last_window_screen_rect_ = view_->GetBoundsInScreenWithoutTransform();
@@ -202,7 +202,7 @@ Guard:    tests/guards/display/screen-window.py
        base::BindOnce(&RenderWidgetHostImpl::OnUpdateScreenRectsAck,
                       weak_factory_.GetWeakPtr()));
    waiting_for_screen_rects_ack_ = true;
-@@ -1098,6 +1117,14 @@ blink::VisualProperties RenderWidgetHost
+@@ -1114,6 +1133,14 @@ blink::VisualProperties RenderWidgetHost
      for (auto& screen_info : visual_properties.screen_infos.screen_infos) {
        display::DisplayUtil::DisableHdrAndHighBitDepth(&screen_info);
      }
@@ -227,7 +227,7 @@ Guard:    tests/guards/display/screen-window.py
  #include "components/input/render_widget_host_input_event_router.h"
  #include "components/input/render_widget_host_view_input_observer.h"
  #include "components/viz/common/features.h"
-@@ -1029,6 +1030,37 @@ display::ScreenInfos RenderWidgetHostVie
+@@ -1034,6 +1035,37 @@ display::ScreenInfos RenderWidgetHostVie
      screen_infos = display::ScreenInfos(display::ScreenInfo());
    }
  

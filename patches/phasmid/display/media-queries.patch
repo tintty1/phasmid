@@ -27,7 +27,7 @@ Guard:    tests/guards/display/media-queries.py
 
 --- a/chrome/browser/chrome_content_browser_client.cc
 +++ b/chrome/browser/chrome_content_browser_client.cc
-@@ -4052,6 +4052,15 @@ blink::mojom::PreferredContrast GetPrefe
+@@ -4071,6 +4071,15 @@ blink::mojom::PreferredContrast GetPrefe
                                        {NC::kMore, BC::kMore},
                                        {NC::kLess, BC::kLess},
                                        {NC::kCustom, BC::kCustom}});
@@ -41,20 +41,20 @@ Guard:    tests/guards/display/media-queries.py
 +                                : BC::kNoPreference;
 +  }
    const NC preferred_contrast =
-       PageColorsController::GetEffectivePageColors(web_contents)
-           .preferred_contrast;
-@@ -4059,6 +4068,10 @@ blink::mojom::PreferredContrast GetPrefe
- }
+       PageColorsController::GetEffectivePageColors(prefs).preferred_contrast;
+   return kContrastMap.at(preferred_contrast);
+@@ -4078,6 +4087,10 @@ blink::mojom::PreferredContrast GetPrefe
  
- std::tuple<bool, bool> GetForcedColorsForWebContent(WebContents* web_contents) {
+ std::tuple<bool, bool> GetForcedColorsForWebContent(WebContents* web_contents,
+                                                     const PrefService& prefs) {
 +  // Phasmid: the per-site opt-out is a browser setting, not the device's.
 +  if (const phasmid::Profile* phasmid_profile = phasmid::Profile::Get()) {
 +    return {phasmid_profile->media_features().forced_colors, false};
 +  }
    const auto forced_colors =
-       PageColorsController::GetEffectivePageColors(web_contents).forced_colors;
+       PageColorsController::GetEffectivePageColors(prefs).forced_colors;
    const bool in_forced_colors =
-@@ -4166,6 +4179,11 @@ GetPreferredColorScheme(const WebPrefere
+@@ -4184,6 +4197,11 @@ GetPreferredColorScheme(const WebPrefere
        }
      }
    }
@@ -81,7 +81,7 @@ Guard:    tests/guards/display/media-queries.py
  #include "ui/gfx/geometry/rect.h"
  #include "ui/gfx/geometry/size_conversions.h"
  #include "ui/gfx/geometry/vector2d_conversions.h"
-@@ -1127,6 +1129,28 @@ blink::VisualProperties RenderWidgetHost
+@@ -1143,6 +1145,28 @@ blink::VisualProperties RenderWidgetHost
      }
    }
  
@@ -152,7 +152,7 @@ Guard:    tests/guards/display/media-queries.py
    AllPointerTypes all_pointer_types = AllPointerTypes::kNone;
 --- a/content/browser/web_contents/web_contents_impl.cc
 +++ b/content/browser/web_contents/web_contents_impl.cc
-@@ -62,6 +62,7 @@
+@@ -61,6 +61,7 @@
  #include "components/input/render_widget_host_input_event_router.h"
  #include "components/input/switches.h"
  #include "components/input/utils.h"
@@ -160,7 +160,7 @@ Guard:    tests/guards/display/media-queries.py
  #include "components/url_formatter/url_formatter.h"
  #include "components/viz/common/features.h"
  #include "components/viz/host/host_frame_sink_manager.h"
-@@ -4088,7 +4089,12 @@ const blink::web_pref::WebPreferences We
+@@ -4070,7 +4071,12 @@ const blink::web_pref::WebPreferences We
        (!command_line.HasSwitch(switches::kDisableSmoothScrolling) &&
         gfx::Animation::ScrollAnimationsEnabledBySystem());
  

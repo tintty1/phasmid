@@ -26,7 +26,7 @@ Guard:    tests/guards/graphics/webgl.py
 
 --- a/gpu/command_buffer/service/BUILD.gn
 +++ b/gpu/command_buffer/service/BUILD.gn
-@@ -209,6 +209,8 @@ target(link_target_type, "gles2_sources"
+@@ -208,6 +208,8 @@ target(link_target_type, "gles2_sources"
      "multi_draw_manager.h",
      "passthrough_program_cache.cc",
      "passthrough_program_cache.h",
@@ -45,7 +45,7 @@ Guard:    tests/guards/graphics/webgl.py
  #include "gpu/command_buffer/service/program_cache.h"
  #include "gpu/command_buffer/service/service_utils.h"
  #include "gpu/command_buffer/service/shared_image/shared_image_manager.h"
-@@ -1570,6 +1571,8 @@ gpu::Capabilities GLES2DecoderPassthroug
+@@ -1586,6 +1587,8 @@ gpu::Capabilities GLES2DecoderPassthroug
    PopulateDRMCapabilities(&caps, feature_info_.get());
  #endif
  
@@ -54,7 +54,7 @@ Guard:    tests/guards/graphics/webgl.py
    return caps;
  }
  
-@@ -1589,6 +1592,9 @@ gpu::GLCapabilities GLES2DecoderPassthro
+@@ -1605,6 +1608,9 @@ gpu::GLCapabilities GLES2DecoderPassthro
    }
    caps.sync_query = feature_info_->feature_flags().chromium_sync_query;
  
@@ -64,7 +64,7 @@ Guard:    tests/guards/graphics/webgl.py
    return caps;
  }
  
-@@ -2055,6 +2061,8 @@ error::Error GLES2DecoderPassthroughImpl
+@@ -2071,6 +2077,8 @@ error::Error GLES2DecoderPassthroughImpl
        break;
  
      default:
@@ -566,7 +566,7 @@ Guard:    tests/guards/graphics/webgl.py
  #include "components/viz/common/gpu/raster_context_provider.h"
  #include "components/viz/common/resources/shared_image_format_utils.h"
  #include "device/vr/buildflags/buildflags.h"
-@@ -3853,6 +3854,24 @@ bool WebGLRenderingContextBase::Extensio
+@@ -3929,6 +3930,24 @@ bool WebGLRenderingContextBase::Extensio
    if (tracker->Developer() &&
        !RuntimeEnabledFeatures::WebGLDeveloperExtensionsEnabled())
      return false;

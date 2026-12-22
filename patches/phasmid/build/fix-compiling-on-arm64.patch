@@ -16,7 +16,7 @@
    cxx = "g++"
 --- a/tools/clang/scripts/build.py
 +++ b/tools/clang/scripts/build.py
-@@ -710,6 +710,21 @@ def DownloadPinnedClang():
+@@ -738,6 +738,21 @@ def DownloadPinnedClang():
    )
  
  
@@ -40,16 +40,16 @@
    fails, update.RELEASE_VERSION is out-of-date and needs to be updated (possibly
 --- a/tools/rust/build_rust.py
 +++ b/tools/rust/build_rust.py
-@@ -66,7 +66,7 @@ from build import (
+@@ -65,7 +65,7 @@ from build import (
      DownloadDebianSysroot,
-     FetchUrl,
+     FetchGitFile,
      GetLibXml2Dirs,
 -    GitCherryPick,
 +    GetHostSysrootPlatform,
      GitRevert,
      LLVM_DIR,
      IsGitAncestorToHead,
-@@ -251,7 +251,7 @@ def AddOpenSSLToEnv():
+@@ -252,7 +252,7 @@ def AddOpenSSLToEnv():
          )
      else:
          ssl_url = (

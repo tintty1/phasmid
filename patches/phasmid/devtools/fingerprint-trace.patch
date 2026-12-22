@@ -43,7 +43,7 @@ Guard:    tests/guards/devtools/fingerprint-trace.py
  #include "third_party/blink/renderer/platform/bindings/source_location.h"
  #include "third_party/blink/renderer/platform/bindings/v8_throw_exception.h"
  #include "third_party/blink/renderer/platform/runtime_enabled_features.h"
-@@ -182,6 +183,13 @@ void ScriptPromiseResolverBase::ResolveO
+@@ -191,6 +192,13 @@ void ScriptPromiseResolverBase::ResolveO
  
    V8DoNotRunMicrotasksScope microtasks_scope(script_state_);
    auto resolver = resolver_.Get(script_state_->GetIsolate());
@@ -161,7 +161,7 @@ Guard:    tests/guards/devtools/fingerprint-trace.py
 +StorageManager.*
 --- a/third_party/blink/renderer/bindings/scripts/bind_gen/interface.py
 +++ b/third_party/blink/renderer/bindings/scripts/bind_gen/interface.py
-@@ -1005,6 +1005,103 @@ def make_bindings_trace_event(cg_context
+@@ -1012,6 +1012,103 @@ def make_bindings_trace_event(cg_context
      )
  
  
@@ -265,7 +265,7 @@ Guard:    tests/guards/devtools/fingerprint-trace.py
  def make_check_argument_length(cg_context):
      assert isinstance(cg_context, CodeGenContext)
  
-@@ -2259,6 +2356,7 @@ def make_attribute_get_callback_def(cg_c
+@@ -2266,6 +2363,7 @@ def make_attribute_get_callback_def(cg_c
              EmptyNode(),
              make_runtime_call_timer_scope(cg_context),
              make_bindings_trace_event(cg_context),
@@ -273,7 +273,7 @@ Guard:    tests/guards/devtools/fingerprint-trace.py
              make_report_coop_access(cg_context),
              make_report_deprecate_as(cg_context),
              make_report_measure_as(cg_context),
-@@ -2430,6 +2528,7 @@ def make_attribute_set_callback_def(cg_c
+@@ -2437,6 +2535,7 @@ def make_attribute_set_callback_def(cg_c
              EmptyNode(),
              make_runtime_call_timer_scope(cg_context),
              make_bindings_trace_event(cg_context),
@@ -281,7 +281,7 @@ Guard:    tests/guards/devtools/fingerprint-trace.py
              make_report_deprecate_as(cg_context),
              make_report_measure_as(cg_context),
              make_log_activity(cg_context),
-@@ -2629,6 +2728,7 @@ def make_constructor_entry(cg_context):
+@@ -2636,6 +2735,7 @@ def make_constructor_entry(cg_context):
          [
              make_runtime_call_timer_scope(cg_context),
              make_bindings_trace_event(cg_context),
@@ -289,7 +289,7 @@ Guard:    tests/guards/devtools/fingerprint-trace.py
              EmptyNode(),
              make_check_constructor_call(cg_context),
          ]
-@@ -3115,6 +3215,7 @@ def make_operation_entry(cg_context):
+@@ -3122,6 +3222,7 @@ def make_operation_entry(cg_context):
          [
              make_runtime_call_timer_scope(cg_context),
              make_bindings_trace_event(cg_context),
@@ -297,7 +297,7 @@ Guard:    tests/guards/devtools/fingerprint-trace.py
          ]
      )
  
-@@ -9622,6 +9723,7 @@ def generate_interfaces(task_queue):
+@@ -9629,6 +9730,7 @@ def generate_interfaces(task_queue):
      assert isinstance(task_queue, TaskQueue)
  
      web_idl_database = package_initializer().web_idl_database()
@@ -426,7 +426,7 @@ Guard:    tests/guards/devtools/fingerprint-trace.py
  void OffscreenFontSelector::Trace(Visitor* visitor) const {
 --- a/third_party/blink/renderer/platform/BUILD.gn
 +++ b/third_party/blink/renderer/platform/BUILD.gn
-@@ -578,6 +578,8 @@ component("platform") {
+@@ -577,6 +577,8 @@ component("platform") {
      "bindings/parkable_string.h",
      "bindings/parkable_string_manager.cc",
      "bindings/parkable_string_manager.h",

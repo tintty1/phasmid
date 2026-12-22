@@ -15,7 +15,7 @@ Guard:    tests/guards/hardware/storage-quota.py
 
 --- a/storage/browser/BUILD.gn
 +++ b/storage/browser/BUILD.gn
-@@ -229,6 +229,7 @@ component("browser") {
+@@ -228,6 +228,7 @@ component("browser") {
      "//build:chromeos_buildflags",
      "//components/crash/core/common:crash_key",
      "//components/file_access",
@@ -25,24 +25,22 @@ Guard:    tests/guards/hardware/storage-quota.py
      "//mojo/public/cpp/bindings",
 --- a/storage/browser/quota/quota_device_info_helper.cc
 +++ b/storage/browser/quota/quota_device_info_helper.cc
-@@ -6,6 +6,7 @@
+@@ -5,6 +5,7 @@
+ #include "storage/browser/quota/quota_device_info_helper.h"
  
  #include "base/byte_size.h"
- #include "base/metrics/histogram_macros.h"
 +#include "components/phasmid/profile.h"
  
  namespace storage {
  
-@@ -13,12 +14,18 @@ QuotaDeviceInfoHelper::~QuotaDeviceInfoH
+@@ -12,10 +13,16 @@ QuotaDeviceInfoHelper::~QuotaDeviceInfoH
  
  int64_t QuotaDeviceInfoHelper::AmountOfTotalDiskSpace(
      const base::FilePath& path) const {
 +  if (const phasmid::Profile* profile = phasmid::Profile::Get()) {
 +    return profile->disk_total_bytes();
 +  }
-   int64_t disk_space = base::SysInfo::AmountOfTotalDiskSpace(path).value_or(-1);
-   UMA_HISTOGRAM_BOOLEAN("Quota.TotalDiskSpaceIsZero", disk_space <= 0);
-   return disk_space;
+   return base::SysInfo::AmountOfTotalDiskSpace(path).value_or(-1);
  }
  
  uint64_t QuotaDeviceInfoHelper::AmountOfPhysicalMemory() const {
@@ -54,7 +52,7 @@ Guard:    tests/guards/hardware/storage-quota.py
  
 --- a/storage/browser/quota/quota_manager_impl.cc
 +++ b/storage/browser/quota/quota_manager_impl.cc
-@@ -49,6 +49,7 @@
+@@ -48,6 +48,7 @@
  #include "base/trace_event/trace_event.h"
  #include "base/types/pass_key.h"
  #include "build/build_config.h"
@@ -62,7 +60,7 @@ Guard:    tests/guards/hardware/storage-quota.py
  #include "components/services/storage/public/cpp/buckets/bucket_locator.h"
  #include "components/services/storage/public/cpp/buckets/constants.h"
  #include "components/services/storage/public/mojom/quota_client.mojom.h"
-@@ -2979,6 +2980,16 @@ base::SysInfo::DiskSpaceInfo QuotaManage
+@@ -2917,6 +2918,16 @@ base::SysInfo::DiskSpaceInfo QuotaManage
      return {};
    }
  

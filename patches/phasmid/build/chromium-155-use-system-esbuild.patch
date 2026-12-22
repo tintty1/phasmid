@@ -1,17 +1,6 @@
---- a/third_party/devtools-frontend/src/front_end/core/host/DispatchHttpRequestClient.ts
-+++ b/third_party/devtools-frontend/src/front_end/core/host/DispatchHttpRequestClient.ts
-@@ -14,7 +14,7 @@ export enum ErrorType {
- }
- 
- export class DispatchHttpRequestError extends Error {
--  constructor(readonly type: ErrorType, readonly response?: DispatchHttpRequestResult, options?: ErrorOptions) {
-+  constructor(readonly type: ErrorType, readonly response?: DispatchHttpRequestResult | undefined, options?: ErrorOptions) {
-     super(undefined, options);
-   }
- }
 --- a/third_party/devtools-frontend/src/scripts/build/esbuild.js
 +++ b/third_party/devtools-frontend/src/scripts/build/esbuild.js
-@@ -19,9 +19,9 @@ process.env.GODEBUG = 'asyncpreemptoff=1
+@@ -20,9 +20,9 @@ process.env.GODEBUG = 'asyncpreemptoff=1
  // esbuild module uses binary in this path.
  const binaryName = os.type() === 'Windows_NT' ? 'esbuild.exe' : 'esbuild';
  process.env.ESBUILD_BINARY_PATH = path.join(

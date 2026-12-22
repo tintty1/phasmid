@@ -18,7 +18,7 @@ Guard:    tests/guards/audio/webaudio.py
 
 --- a/content/renderer/media/renderer_webaudiodevice_impl.cc
 +++ b/content/renderer/media/renderer_webaudiodevice_impl.cc
-@@ -25,6 +25,7 @@
+@@ -26,6 +26,7 @@
  #include "base/task/thread_pool.h"
  #include "base/time/time.h"
  #include "base/trace_event/trace_event.h"
@@ -26,7 +26,7 @@ Guard:    tests/guards/audio/webaudio.py
  #include "media/audio/audio_features.h"
  #include "media/audio/null_audio_sink.h"
  #include "media/base/audio_bus.h"
-@@ -188,6 +189,21 @@ int RendererWebAudioDeviceImpl::GetOutpu
+@@ -189,6 +190,21 @@ int RendererWebAudioDeviceImpl::GetOutpu
    scaled_default_buffer_size =
        std::clamp(scaled_default_buffer_size, min_buffer_size, max_buffer_size);
  
@@ -48,7 +48,7 @@ Guard:    tests/guards/audio/webaudio.py
    int output_buffer_size = -1;
    switch (latency_hint.Category()) {
      case WebAudioLatencyHint::kCategoryInteractive:
-@@ -195,17 +211,30 @@ int RendererWebAudioDeviceImpl::GetOutpu
+@@ -196,17 +212,30 @@ int RendererWebAudioDeviceImpl::GetOutpu
            scaled_default_buffer_size);
        break;
      case WebAudioLatencyHint::kCategoryBalanced:
@@ -84,7 +84,7 @@ Guard:    tests/guards/audio/webaudio.py
            kMaxWebAudioBufferSize);
        break;
      case WebAudioLatencyHint::kLastValue:
-@@ -275,6 +304,19 @@ void RendererWebAudioDeviceImpl::HandleD
+@@ -285,6 +314,19 @@ void RendererWebAudioDeviceImpl::HandleD
    media::OutputDeviceStatus status = device_info.device_status();
    original_sink_params_ = device_info.output_params();
  
@@ -104,7 +104,7 @@ Guard:    tests/guards/audio/webaudio.py
    // On systems without audio hardware the returned parameters may be invalid.
    // In which case just choose whatever we want for the fake device.
    if (!original_sink_params_.IsValid()) {
-@@ -473,6 +515,14 @@ int RendererWebAudioDeviceImpl::Render(
+@@ -483,6 +525,14 @@ int RendererWebAudioDeviceImpl::Render(
      is_rendering_ = true;
    }
  
@@ -121,7 +121,7 @@ Guard:    tests/guards/audio/webaudio.py
    if (speech_recognition_client_) {
 --- a/third_party/blink/renderer/platform/BUILD.gn
 +++ b/third_party/blink/renderer/platform/BUILD.gn
-@@ -1898,6 +1898,7 @@ component("platform") {
+@@ -1882,6 +1882,7 @@ component("platform") {
      "//components/language_detection/content/common:common_blink",
      "//components/language_detection/content/renderer",
      "//components/paint_preview/common",

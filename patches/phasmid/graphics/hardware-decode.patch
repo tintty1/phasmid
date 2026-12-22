@@ -170,7 +170,7 @@ Guard:    tests/guards/graphics/hardware-decode.py
  #include "media/base/media_switches.h"
  #include "media/base/media_util.h"
  #include "media/base/mime_util.h"
-@@ -1444,6 +1445,35 @@ void MediaCapabilities::GetGpuFactoriesS
+@@ -1493,6 +1494,35 @@ void MediaCapabilities::GetGpuFactoriesS
    DCHECK(UseGpuFactoriesForPowerEfficient(execution_context,
                                            pending_cb->key_system_access));
  

@@ -22,7 +22,7 @@ Guard:    tests/guards/locale/accept-language.py
 
 --- a/chrome/browser/chrome_content_browser_client.cc
 +++ b/chrome/browser/chrome_content_browser_client.cc
-@@ -312,6 +312,7 @@
+@@ -316,6 +316,7 @@
  #include "components/performance_manager/public/graph/frame_node.h"
  #include "components/performance_manager/public/performance_manager.h"
  #include "components/permissions/content_setting_permission_context_base.h"
@@ -30,7 +30,7 @@ Guard:    tests/guards/locale/accept-language.py
  #include "components/policy/core/browser/url_list/policy_blocklist_service.h"
  #include "components/policy/core/common/features.h"
  #include "components/policy/core/common/management/management_service.h"
-@@ -3359,6 +3360,9 @@ std::string ChromeContentBrowserClient::
+@@ -3382,6 +3383,9 @@ std::string ChromeContentBrowserClient::
  
  std::string ChromeContentBrowserClient::GetAcceptLangs(
      content::BrowserContext* context) {
@@ -50,7 +50,7 @@ Guard:    tests/guards/locale/accept-language.py
  #include "components/pref_registry/pref_registry_syncable.h"
  #include "components/prefs/pref_registry_simple.h"
  #include "components/prefs/pref_service.h"
-@@ -712,11 +713,17 @@ void ProfileNetworkContextService::OnThi
+@@ -710,11 +711,17 @@ void ProfileNetworkContextService::OnThi
  }
  
  std::string ProfileNetworkContextService::ComputeAcceptLanguage() const {
@@ -102,7 +102,7 @@ Guard:    tests/guards/locale/accept-language.py
  }
 --- a/chrome/browser/renderer_preferences_util.cc
 +++ b/chrome/browser/renderer_preferences_util.cc
-@@ -208,8 +208,14 @@ void UpdateFromSystemSettings(blink::Ren
+@@ -210,8 +210,14 @@ void UpdateFromSystemSettings(blink::Ren
                   &prefs->webrtc_udp_min_port, &prefs->webrtc_udp_max_port);
    prefs->webrtc_local_ips_allowed_urls = GetLocalIpsAllowedUrls(
        pref_service->GetList(prefs::kWebRtcLocalIpsAllowedUrls));
@@ -129,7 +129,7 @@ Guard:    tests/guards/locale/accept-language.py
  #include "components/services/storage/privileged/mojom/indexed_db_control.mojom.h"
  #include "components/services/storage/public/cpp/buckets/bucket_id.h"
  #include "components/services/storage/public/cpp/buckets/bucket_info.h"
-@@ -3842,8 +3843,10 @@ void RenderProcessHostImpl::AppendRender
+@@ -3843,8 +3844,10 @@ void RenderProcessHostImpl::AppendRender
    PropagateBrowserCommandLineToRenderer(browser_command_line, command_line);
  
    // Pass on the browser locale.
@@ -142,7 +142,7 @@ Guard:    tests/guards/locale/accept-language.py
    command_line->AppendSwitchASCII(switches::kLang, locale);
  
    // A non-empty RendererCmdPrefix implies that Zygote is disabled.
-@@ -5259,8 +5262,11 @@ void RenderProcessHost::SetRunRendererIn
+@@ -5266,8 +5269,11 @@ void RenderProcessHost::SetRunRendererIn
      if (!command_line->HasSwitch(switches::kLang)) {
        // Modify the current process' command line to include the browser
        // locale, as the renderer expects this flag to be set.

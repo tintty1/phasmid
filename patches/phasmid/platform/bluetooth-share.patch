@@ -25,15 +25,15 @@ Guard:    tests/guards/platform/bluetooth-share.py
 
 --- a/chrome/browser/BUILD.gn
 +++ b/chrome/browser/BUILD.gn
-@@ -3442,7 +3442,7 @@ source_set("browser") {
-     }
-   }
- 
--  if (is_win || is_chromeos || is_mac) {
-+  if (is_win || is_chromeos || is_mac || is_linux) {
-     deps += [
-       "//chrome/browser/webshare",
-       "//chrome/browser/webshare:impl",
+@@ -1914,6 +1914,8 @@ source_set("core") {
+       ":fullscreen",
+       ":shell_integration_linux",
+       "//chrome/browser/lifetime",
++      "//chrome/browser/webshare",
++      "//chrome/browser/webshare:impl",
+       "//components/os_crypt/browser:posix_key_provider",
+       "//third_party/libxml:xml_writer",
+       "//ui/linux:display_server_utils",
 --- a/chrome/browser/chrome_browser_interface_binders.cc
 +++ b/chrome/browser/chrome_browser_interface_binders.cc
 @@ -117,8 +117,9 @@
@@ -48,7 +48,7 @@ Guard:    tests/guards/platform/bluetooth-share.py
  #include "chrome/browser/webshare/share_service_impl.h"
  #include "chrome/common/chrome_features.h"
  #endif
-@@ -520,7 +521,10 @@ void PopulateChromeFrameBinders(
+@@ -531,7 +532,10 @@ void PopulateChromeFrameBinders(
    map->Add<blink::mojom::SetShapeService>(&ash::SetShapeServiceImpl::Create);
  #endif
  
@@ -74,7 +74,7 @@ Guard:    tests/guards/platform/bluetooth-share.py
  
 --- a/chrome/browser/webshare/share_service_impl.cc
 +++ b/chrome/browser/webshare/share_service_impl.cc
-@@ -58,7 +58,8 @@ ShareServiceImpl::ShareServiceImpl(
+@@ -60,7 +60,8 @@ ShareServiceImpl::ShareServiceImpl(
            content::WebContents::FromRenderFrameHost(&render_frame_host))
  #endif
  {
@@ -84,7 +84,7 @@ Guard:    tests/guards/platform/bluetooth-share.py
    NOTREACHED();
  #endif
  }
-@@ -391,6 +392,9 @@ void ShareServiceImpl::RunShareOperation
+@@ -394,6 +395,9 @@ void ShareServiceImpl::RunShareOperation
            },
            std::move(share_operation), std::move(*blocker),
            std::move(callback)));
@@ -96,7 +96,7 @@ Guard:    tests/guards/platform/bluetooth-share.py
  #endif
 --- a/chrome/renderer/BUILD.gn
 +++ b/chrome/renderer/BUILD.gn
-@@ -180,6 +180,7 @@ static_library("renderer") {
+@@ -181,6 +181,7 @@ static_library("renderer") {
      "//components/pdf/common:constants",
      "//components/pdf/common:util",
      "//components/permissions:permissions_common",
@@ -114,7 +114,7 @@ Guard:    tests/guards/platform/bluetooth-share.py
  #include "components/safe_browsing/buildflags.h"
  #include "components/sampling_profiler/process_type.h"
  #include "components/sampling_profiler/thread_profiler.h"
-@@ -1528,6 +1529,15 @@ void ChromeContentRendererClient::
+@@ -1525,6 +1526,15 @@ void ChromeContentRendererClient::
      BUILDFLAG(IS_MAC)
    blink::WebRuntimeFeatures::EnableWebShare(true);
  #endif

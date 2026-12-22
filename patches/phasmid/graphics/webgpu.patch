@@ -28,7 +28,7 @@ Guard:    tests/guards/graphics/webgpu.py
 
 --- a/gpu/command_buffer/service/BUILD.gn
 +++ b/gpu/command_buffer/service/BUILD.gn
-@@ -345,6 +345,8 @@ target(link_target_type, "gles2_sources"
+@@ -342,6 +342,8 @@ target(link_target_type, "gles2_sources"
        "dawn_service_serializer.h",
        "dawn_wire_server.cc",
        "dawn_wire_server.h",
@@ -488,15 +488,15 @@ Guard:    tests/guards/graphics/webgpu.py
 +#endif  // GPU_COMMAND_BUFFER_SERVICE_PHASMID_WEBGPU_H_
 --- a/gpu/command_buffer/service/webgpu_decoder_impl.cc
 +++ b/gpu/command_buffer/service/webgpu_decoder_impl.cc
-@@ -42,6 +42,7 @@
- #include "gpu/command_buffer/service/decoder_client.h"
+@@ -43,6 +43,7 @@
+ #include "gpu/command_buffer/service/gl_utils.h"
  #include "gpu/command_buffer/service/graphite_utils.h"
  #include "gpu/command_buffer/service/isolation_key_provider.h"
 +#include "gpu/command_buffer/service/phasmid_webgpu.h"
  #include "gpu/command_buffer/service/shared_context_state.h"
  #include "gpu/command_buffer/service/shared_image/shared_image_factory.h"
  #include "gpu/command_buffer/service/shared_image/shared_image_format_service_utils.h"
-@@ -1169,6 +1170,9 @@ WebGPUDecoderImpl::WebGPUDecoderImpl(
+@@ -1204,6 +1205,9 @@ WebGPUDecoderImpl::WebGPUDecoderImpl(
      // immediately.
      delete[] supported_features.features;
    };
@@ -506,7 +506,7 @@ Guard:    tests/guards/graphics/webgpu.py
    wire_procs.adapterRequestDevice = [](auto... args) {
      DCHECK(parent_decoder);
      return parent_decoder->RequestDeviceImpl(
-@@ -1259,6 +1263,11 @@ ContextResult WebGPUDecoderImpl::Initial
+@@ -1294,6 +1298,11 @@ ContextResult WebGPUDecoderImpl::Initial
  }
  
  bool WebGPUDecoderImpl::IsFeatureExposed(wgpu::FeatureName feature) const {
@@ -518,7 +518,7 @@ Guard:    tests/guards/graphics/webgpu.py
    switch (feature) {
      case wgpu::FeatureName::ChromiumExperimentalTimestampQueryInsidePasses:
      case wgpu::FeatureName::ChromiumExperimentalSamplingResourceTable:
-@@ -1346,6 +1355,15 @@ WGPUFuture WebGPUDecoderImpl::RequestAda
+@@ -1381,6 +1390,15 @@ WGPUFuture WebGPUDecoderImpl::RequestAda
        static_cast<wgpu::PowerPreference>(options->powerPreference),
        options->forceFallbackAdapter || force_fallback_adapter, feature_level,
        webgpu_on_vk_gl_interop_);
@@ -534,7 +534,7 @@ Guard:    tests/guards/graphics/webgpu.py
  
    if (adapter == nullptr) {
      // There are no adapters to return since webgpu is not supported here
-@@ -1412,6 +1430,7 @@ void WebGPUDecoderImpl::AdapterGetFeatur
+@@ -1447,6 +1465,7 @@ void WebGPUDecoderImpl::AdapterGetFeatur
        exposed_features.push_back(feature);
      };
    }
@@ -542,7 +542,7 @@ Guard:    tests/guards/graphics/webgpu.py
    const size_t count = exposed_features.size();
    WGPUFeatureName* features = new WGPUFeatureName[count];
    uint32_t index = 0;
-@@ -1462,7 +1481,9 @@ WGPUFuture WebGPUDecoderImpl::RequestDev
+@@ -1497,7 +1516,9 @@ WGPUFuture WebGPUDecoderImpl::RequestDev
      // Check that no disallowed features were requested. They should be hidden
      // by AdapterGetFeaturesImpl.
      for (const wgpu::FeatureName& feature : required_features) {
@@ -553,7 +553,7 @@ Guard:    tests/guards/graphics/webgpu.py
          callback_info.callback(WGPURequestDeviceStatus_Error, nullptr,
                                 MakeStringView("Disallowed feature requested."),
                                 callback_info.userdata1,
-@@ -1472,6 +1493,19 @@ WGPUFuture WebGPUDecoderImpl::RequestDev
+@@ -1507,6 +1528,19 @@ WGPUFuture WebGPUDecoderImpl::RequestDev
      }
    }
  
@@ -573,7 +573,7 @@ Guard:    tests/guards/graphics/webgpu.py
    // We need to request internal usage to be able to do operations with internal
    // SharedImage / interop methods that would need specific usages.
    required_features.push_back(wgpu::FeatureName::DawnInternalUsages);
-@@ -1636,8 +1670,10 @@ wgpu::Adapter WebGPUDecoderImpl::CreateP
+@@ -1688,8 +1722,10 @@ wgpu::Adapter WebGPUDecoderImpl::CreateP
      bool webgpu_on_vk_gl_interop) const {
    // The fallback adapter is SwiftShader, which is only allowed with
    // --enable-unsafe-webgpu. Don't make Dawn load it otherwise.
@@ -585,7 +585,7 @@ Guard:    tests/guards/graphics/webgpu.py
    if (force_fallback && !allow_fallback_adapter) {
      return nullptr;
    }
-@@ -1785,7 +1821,12 @@ wgpu::Adapter WebGPUDecoderImpl::CreateP
+@@ -1837,7 +1873,12 @@ wgpu::Adapter WebGPUDecoderImpl::CreateP
      wgpu::AdapterInfo adapter_info = {};
      adapter.GetInfo(&adapter_info);
  

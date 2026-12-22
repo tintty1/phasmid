@@ -24,7 +24,7 @@ Guard:    tests/guards/network/webrtc.py
  #include "components/prefs/pref_service.h"
  #include "components/universal_optout/features.h"
  #include "components/universal_optout/prefs.h"
-@@ -167,8 +168,11 @@ void UpdateFromSystemSettings(blink::Ren
+@@ -169,8 +170,11 @@ void UpdateFromSystemSettings(blink::Ren
    prefs->enable_encrypted_media =
        pref_service->GetBoolean(prefs::kEnableEncryptedMedia);
  

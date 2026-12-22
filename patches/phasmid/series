@@ -10,6 +10,7 @@ build/chromium-153-revert-hermetic-python.patch
 build/chromium-154-use-system-tsc.patch
 build/chromium-155-use-system-esbuild.patch
 build/chromium-156-revert-use-typescript-go.patch
+build/chromium-158-isolated-declarations.patch
 
 # Core: profile loading and plumbing. Everything below depends on it.
 core/profile.patch

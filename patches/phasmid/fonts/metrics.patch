@@ -24,7 +24,7 @@ Guard:    tests/guards/fonts/windows_metrics.py
 
 --- a/third_party/blink/renderer/platform/BUILD.gn
 +++ b/third_party/blink/renderer/platform/BUILD.gn
-@@ -897,6 +897,8 @@ component("platform") {
+@@ -893,6 +893,8 @@ component("platform") {
      "fonts/web_font_decoder.h",
      "fonts/web_font_render_style.cc",
      "fonts/web_font_typeface_factory.h",

@@ -79,7 +79,7 @@ Guard:    tests/guards/platform/speech-voices.py
  #include "content/browser/speech/tts_platform_impl.h"
  #include "content/public/browser/browser_task_traits.h"
  #include "content/public/browser/browser_thread.h"
-@@ -421,8 +422,11 @@ TtsPlatformImplLinux::TtsPlatformImplLin
+@@ -433,8 +434,11 @@ TtsPlatformImplLinux::TtsPlatformImplLin
          base::NotFatalUntil::M159);
    const base::CommandLine& command_line =
        *base::CommandLine::ForCurrentProcess();

@@ -42,7 +42,7 @@ Guard:    tests/guards/automation/signals.py
  #include "content/common/content_navigation_policy.h"
  #include "content/common/content_switches_internal.h"
  #include "content/common/features.h"
-@@ -409,6 +410,12 @@ void SetRuntimeFeaturesFromCommandLine(c
+@@ -406,6 +407,12 @@ void SetRuntimeFeaturesFromCommandLine(c
        WebRuntimeFeatures::EnableAutomationControlled(true);
      }
    }
